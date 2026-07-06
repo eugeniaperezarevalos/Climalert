@@ -8,12 +8,13 @@ import java.util.List;
 @Service
 public class AlertaService {
 
-    //private static final double TEMPERATURA_CRITICA = 35;
-    private static final double TEMPERATURA_CRITICA = 5;
+    private static final double TEMPERATURA_CRITICA = 35;
+    //private static final double TEMPERATURA_CRITICA = 5;
 
     private static final int HUMEDAD_CRITICA = 60;
 
     private static final List<String> DESTINATARIOS = List.of(
+    //        "mail_prueba",
             "admin@clima.com",
             "emergencias@clima.com",
             "meteorologia@clima.com"
@@ -38,7 +39,7 @@ public class AlertaService {
         }
     }
 
-    // temperatura > 35 y humedad > 60%
+    // temperatura > 35 y humedad > 60
     private boolean esCondicionCritica(Clima clima) {
         return clima.getTemperatura() > TEMPERATURA_CRITICA
                 && clima.getHumedad() > HUMEDAD_CRITICA;
